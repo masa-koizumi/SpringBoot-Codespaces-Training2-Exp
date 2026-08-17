@@ -5,6 +5,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import com.example.demo.entity.Asset;
+import com.example.demo.repository.AssetRepository;
 import com.example.demo.service.AssetService;
 
 @Controller
@@ -12,6 +14,9 @@ public class AssetController {
 
     @Autowired
     private AssetService service;
+
+    @Autowired
+    private AssetRepository assetRepo;
 
     @GetMapping("/assets")
     public String list(Model model) {
@@ -31,8 +36,13 @@ public class AssetController {
     }
 
     @PostMapping("/assets/new")
-    public String createAsset(@RequestParam String name) {
-        service.save(name);
+    public String createAsset(@RequestParam String name,
+                             @RequestParam(required = false) String location) {
+        Asset asset = new Asset();
+        asset.setName(name);
+        asset.setLocation(location);
+        asset.setStatus("AVAILABLE");
+        assetRepo.save(asset);
         return "redirect:/assets";
     }
 }
