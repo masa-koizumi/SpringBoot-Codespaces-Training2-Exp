@@ -45,7 +45,7 @@ public class UserController {
         User u = new User();
         u.setName(name);
         u.setPassword(password); // パスワードを保存
-        u.setRole("User"); // ★ デフォルトロールを設定（UserControllerで統一）
+        u.setRole("USER"); // デフォルトロールを統一
 
         userRepo.save(u);
 
@@ -120,10 +120,10 @@ public class UserController {
         User user = userRepo.findById(id)
                 .orElseThrow(() -> new RuntimeException("ユーザーが見つかりません"));
         
-        user.setRole("Admin");
+        user.setRole("ADMIN");
         userRepo.save(user);
         
-        ra.addFlashAttribute("message", user.getName() + "さんの権限をAdminに変更しました");
+        ra.addFlashAttribute("message", user.getName() + "さんの権限をADMINに変更しました");
         return "redirect:/users";
     }
 }

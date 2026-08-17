@@ -35,11 +35,11 @@
             <button type="submit">削除</button>
         </form>
 
-        <!-- ★ ロールが 'User' の場合のみ、Adminに変更するボタンを表示 -->
-        <form th:if="${u.role == 'User'}" th:action="@{/users/update-role}" method="post" style="display: inline;">
+        <!-- ロールが USER の場合のみ、ADMIN に変更するボタンを表示 -->
+        <form th:if="${u.role == 'USER'}" th:action="@{/users/update-role}" method="post" style="display: inline;">
             <input type="hidden" name="id" th:value="${u.id}">
-            <input type="hidden" name="newRole" value="Admin">
-            <button type="submit">Adminに変更</button>
+            <input type="hidden" name="newRole" value="ADMIN">
+            <button type="submit">ADMINに変更</button>
         </form>
     </td>
 </tr>

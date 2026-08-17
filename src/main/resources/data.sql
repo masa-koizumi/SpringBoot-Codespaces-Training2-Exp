@@ -1,9 +1,9 @@
 -- 1. ユーザーデータの登録
-INSERT INTO users (name, password, role) VALUES ('Admin', 'a123', 'Admin');
-INSERT INTO users (name, password, role) VALUES ('Alice', 'a123', 'Admin');
-INSERT INTO users (name, password, role) VALUES ('Bob', 'b456', 'User');
-INSERT INTO users (name, password, role) VALUES ('Charlie', 'c789', 'User');
-INSERT INTO users (name, password, role) VALUES ('Taro', '', 'User');
+INSERT INTO users (name, password, role) VALUES ('Admin', 'a123', 'ADMIN');
+INSERT INTO users (name, password, role) VALUES ('Alice', 'a123', 'ADMIN');
+INSERT INTO users (name, password, role) VALUES ('Bob', 'b456', 'USER');
+INSERT INTO users (name, password, role) VALUES ('Charlie', 'c789', 'USER');
+INSERT INTO users (name, password, role) VALUES ('Taro', '', 'USER');
 
 -- 2. 資産データの登録
 INSERT INTO assets (name, status) VALUES ('MacBook Pro', 'LOANED');

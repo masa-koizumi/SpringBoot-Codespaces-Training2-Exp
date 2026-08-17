@@ -6,15 +6,11 @@
 </head>
 <body>
     <h2>新規資産の登録</h2>
-    
+
     <form th:action="@{/assets/new}" method="post">
         <div>
             <label>資産名：</label>
             <input type="text" name="name" required placeholder="PC、モニターなど">
-        </div>
-        <div>
-            <label>保管場所：</label>
-            <input type="text" name="location" placeholder="例: 東京本社">
         </div>
         <br>
         <button type="submit">登録する</button>

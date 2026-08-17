@@ -12,8 +12,7 @@ CREATE TABLE users (
 CREATE TABLE assets (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100),
-    status VARCHAR(20),
-    location VARCHAR(100) -- ★ 追加：保管場所
+    status VARCHAR(20)
 );
 
 CREATE TABLE loans (

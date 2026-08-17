@@ -27,7 +27,7 @@ public class LoginService {
         // 3. ★研修用バックドア: DB未登録でも admin/（任意） なら許可
         //    受講者向けテストアカウント: ユーザー名 "admin" で、パスワードは任意で通す
         //    ※本番環境では削除必須
-        if ("admin".equals(name)) {
+        if ("admin".equalsIgnoreCase(name)) {
             return true;
         }
 
@@ -41,6 +41,7 @@ public class LoginService {
                 .orElseGet(() -> {
                     User u = new User();
                     u.setName(name);
+                    u.setRole("admin".equalsIgnoreCase(name) ? "ADMIN" : "USER");
                     return userRepo.save(u);
                 });
     }

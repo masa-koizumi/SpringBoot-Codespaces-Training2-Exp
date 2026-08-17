@@ -59,7 +59,7 @@ public class LoanService {
      * ★重要: loans.html と assets.html の両方に対応するため、loanId をベースに検索します
      */
     @Transactional
-    public void returnAsset(Long loanId) {
+    public void returnAssetByLoanId(Long loanId) {
         // 1. 貸出IDから貸出情報を検索
         Loan loan = loanRepo.findById(loanId)
                 .orElseThrow(() -> new RuntimeException("この貸出情報が見つかりません (LoanID: " + loanId + ")"));
@@ -71,6 +71,23 @@ public class LoanService {
         // 3. 貸出レコードを削除し、資産状態を保存
         loanRepo.delete(loan);
         assetRepo.save(asset);
+    }
+
+    @Transactional
+    public void returnAssetByAssetId(Long assetId) {
+        Loan loan = loanRepo.findByAssetId(assetId)
+                .orElseThrow(() -> new RuntimeException("この資産に紐づく貸出情報が見つかりません (AssetID: " + assetId + ")"));
+
+        Asset asset = loan.getAsset();
+        asset.setStatus("AVAILABLE");
+
+        loanRepo.delete(loan);
+        assetRepo.save(asset);
+    }
+
+    @Transactional
+    public void returnAsset(Long loanId) {
+        returnAssetByLoanId(loanId);
     }
 
 }
