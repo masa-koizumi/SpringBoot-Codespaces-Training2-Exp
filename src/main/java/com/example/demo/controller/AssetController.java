@@ -41,9 +41,11 @@ public class AssetController {
     }
 
     @PostMapping("/assets/new")
-    public String createAsset(@RequestParam String name) {
+    public String createAsset(@RequestParam String name,
+                             @RequestParam(required = false) String location) {
         Asset asset = new Asset();
         asset.setName(name);
+        asset.setLocation(location); // ★ location をセット
         asset.setStatus("AVAILABLE"); // 初期状態は「利用可能」
         assetRepo.save(asset);
         return "redirect:/assets"; // 登録後は一覧へ戻る

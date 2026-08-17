@@ -55,13 +55,14 @@ public class LoanService {
     }
 
     /**
-     * 返却処理（資産IDをベースに実行）
+     * 返却処理（貸出IDをベースに実行）
+     * ★重要: loans.html と assets.html の両方に対応するため、loanId をベースに検索します
      */
     @Transactional
-    public void returnAsset(Long assetId) {
-        // 1. 資産IDに紐づく「進行中の貸出」を検索
-        Loan loan = loanRepo.findByAssetId(assetId)
-                .orElseThrow(() -> new RuntimeException("この資産の貸出情報が見つかりません (AssetID: " + assetId + ")"));
+    public void returnAsset(Long loanId) {
+        // 1. 貸出IDから貸出情報を検索
+        Loan loan = loanRepo.findById(loanId)
+                .orElseThrow(() -> new RuntimeException("この貸出情報が見つかりません (LoanID: " + loanId + ")"));
 
         // 2. 資産の状態を更新
         Asset asset = loan.getAsset();

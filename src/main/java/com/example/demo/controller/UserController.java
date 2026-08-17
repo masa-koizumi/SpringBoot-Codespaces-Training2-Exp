@@ -45,7 +45,7 @@ public class UserController {
         User u = new User();
         u.setName(name);
         u.setPassword(password); // パスワードを保存
-        u.setRole("User"); // ★ デフォルトロールを設定
+        u.setRole("User"); // ★ デフォルトロールを設定（UserControllerで統一）
 
         userRepo.save(u);
 

@@ -14,6 +14,7 @@ public class Asset {
 
     private String name;
     private String status; // AVAILABLE / LOANED
+    private String location; // ★ 追加：保管場所
 
     // ★ 追加：Loanエンティティとの紐付け（1対多）
     // FetchType.EAGER にすることで、Asset取得時に貸出情報も一緒に読み込みます
@@ -29,6 +30,9 @@ public class Asset {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public String getLocation() { return location; } // ★ 追加
+    public void setLocation(String location) { this.location = location; } // ★ 追加
 
     public List<Loan> getLoans() { return loans; }
     public void setLoans(List<Loan> loans) { this.loans = loans; }

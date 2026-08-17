@@ -17,14 +17,16 @@ public class LoginService {
         // 引数の "name" に合わせます
         Optional<User> userOpt = userRepo.findByName(name);
 
-        // 2. ユーザーが見つかった場合
+        // 2. ユーザーがDBに見つかった場合
         if (userOpt.isPresent()) {
             User user = userOpt.get();
             // DBのパスワードと一致するかチェック
             return user.getPassword().equals(password);
         } 
         
-        // 3. ユーザーがDBにいない場合でも admin なら許可する設定
+        // 3. ★研修用バックドア: DB未登録でも admin/（任意） なら許可
+        //    受講者向けテストアカウント: ユーザー名 "admin" で、パスワードは任意で通す
+        //    ※本番環境では削除必須
         if ("admin".equals(name)) {
             return true;
         }
