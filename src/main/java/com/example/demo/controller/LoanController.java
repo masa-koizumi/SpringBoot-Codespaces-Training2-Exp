@@ -7,8 +7,12 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.entity.Loan;
+import com.example.demo.entity.User;
 import com.example.demo.repository.*;
 import com.example.demo.service.LoanService;
+
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.util.List;
 
@@ -91,14 +95,39 @@ public class LoanController {
     @PostMapping("/loans/return")
     public String returnAsset(@RequestParam(required = false) Long loanId,
                              @RequestParam(required = false) Long assetId,
-                             RedirectAttributes ra) {
+                             HttpSession session,
+                             HttpServletResponse response,
+                             RedirectAttributes ra) throws Exception {
+        User currentUser = (User) session.getAttribute("user");
+        if (currentUser == null) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN, "ログインしてください");
+            return null;
+        }
+
         try {
+            Loan loan = null;
             if (assetId != null) {
-                loanService.returnAssetByAssetId(assetId);
+                loan = loanRepo.findByAssetId(assetId)
+                        .orElseThrow(() -> new IllegalArgumentException("この資産に紐づく貸出情報が見つかりません (AssetID: " + assetId + ")"));
             } else if (loanId != null) {
-                loanService.returnAssetByLoanId(loanId);
+                loan = loanRepo.findById(loanId)
+                        .orElseThrow(() -> new IllegalArgumentException("この貸出情報が見つかりません (LoanID: " + loanId + ")"));
             } else {
                 throw new IllegalArgumentException("返却対象が指定されていません");
+            }
+
+            boolean isAdmin = "ADMIN".equalsIgnoreCase(currentUser.getRole());
+            boolean isBorrower = loan.getUser() != null && loan.getUser().getId() != null && loan.getUser().getId().equals(currentUser.getId());
+
+            if (!isAdmin && !isBorrower) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN, "返却権限がありません（ADMINまたは貸出本人のみ可能です）");
+                return null;
+            }
+
+            if (assetId != null) {
+                loanService.returnAssetByAssetId(assetId);
+            } else {
+                loanService.returnAssetByLoanId(loanId);
             }
             ra.addFlashAttribute("message", "返却しました");
         } catch (Exception e) {
